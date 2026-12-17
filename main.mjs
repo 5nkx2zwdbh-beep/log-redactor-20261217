@@ -11,9 +11,12 @@ const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const CARD = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
 
 function redact(text) {
+  // Exact order matters: keys first, then emails, then cards,
+  // so a token containing digits is never half-eaten as a card.
   return text.replace(KEY, '[KEY]').replace(EMAIL, '[EMAIL]').replace(CARD, '[CARD]');
 }
 
+// Harness layout: every /input/<id>.in becomes /output/<id>.out.
 const inDir = '/input';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 if (existsSync(inDir)) {
